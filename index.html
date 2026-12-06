@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radhey Electronic - TV, AC, Fridge, Cooler, Wiring</title>
+<meta name="description" content="Radhey Electronic: TV, AC, fridge, cooler, washing machine, mixer, induction, wiring, wire aur bulb sahi daam par. WhatsApp par order karo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#050d2b; --night2:#0a1a4d; --krishna:#1f4fd8; --sky:#5aa9ff;
+    --gold:#ffc83d; --saffron:#ff8f1f; --peacock:#00a99d; --pink:#ff7eb6;
+    --card:rgba(255,255,255,.06); --line:rgba(255,200,61,.25);
+    --text:#f4f7ff; --muted:#aab7dd; --green:#25d366; --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);line-height:1.6;overflow-x:hidden;
+    background:linear-gradient(180deg,var(--night),var(--night2) 40%,#071338 100%);background-attachment:fixed}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:auto;padding:0 16px;position:relative;z-index:2}
+  section{padding:64px 0;position:relative}
+  h2{font-size:1.9rem;margin-bottom:6px;background:linear-gradient(90deg,var(--gold),#fff3c4,var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+  .sub{color:var(--muted);margin-bottom:28px}
+  .deva{font-family:'Tiro Devanagari Hindi',serif}
+  @keyframes shine{to{background-position:200% center}}
+
+  /* Stars + falling things */
+  #sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:twinkle 3s infinite ease-in-out}
+  @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
+  .fall{position:fixed;top:-40px;z-index:1;pointer-events:none;animation:fall linear forwards;opacity:.85}
+  @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+
+  /* Buttons */
+  .btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:1rem;font-family:inherit;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 3s infinite}
+  @keyframes sweep{0%{left:-80%}60%,100%{left:140%}}
+  .btn-wa{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;box-shadow:0 6px 20px rgba(37,211,102,.35)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--saffron));color:#2b1600;box-shadow:0 6px 20px rgba(255,143,31,.35)}
+  .btn-ghost{border:2px solid var(--gold);color:var(--gold);background:transparent}
+
+  /* Offer bar marquee */
+  .offer{background:linear-gradient(90deg,var(--krishna),var(--peacock),var(--krishna));color:#fff;font-weight:600;font-size:.92rem;overflow:hidden;white-space:nowrap;padding:8px 0;position:relative;z-index:5}
+  .offer div{display:inline-block;padding-left:100%;animation:marq 28s linear infinite}
+  @keyframes marq{to{transform:translateX(-100%)}}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(5,13,43,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-weight:800;font-size:1.2rem;display:flex;align-items:center;gap:8px}
+  .logo .flute{display:inline-block;animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
+  .logo span{color:var(--gold)}
+  nav a{margin-left:18px;color:var(--muted);font-size:.93rem;position:relative}
+  nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--gold);transition:.3s}
+  nav a:hover{color:#fff}nav a:hover::after{width:100%}
+  @media(max-width:700px){nav a.hide-m{display:none}}
+  @keyframes sway{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+
+  /* Hero */
+  .hero{padding:60px 0 50px;min-height:88vh;display:flex;align-items:center}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero .cta,.badges{justify-content:center}.feather-box{order:-1}}
+  .jai{color:var(--gold);font-size:1.25rem;letter-spacing:1px;animation:glow 2.5s ease-in-out infinite}
+  @keyframes glow{0%,100%{text-shadow:0 0 6px rgba(255,200,61,.3)}50%{text-shadow:0 0 22px rgba(255,200,61,.95)}}
+  .hero h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.15;margin:10px 0 14px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sky),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .typer{min-height:3.2em;color:#dbe6ff;font-size:1.08rem;margin-bottom:22px}
+  .typer b{color:var(--gold);font-weight:600}
+  .cursor{display:inline-block;width:2px;height:1.1em;background:var(--gold);margin-left:3px;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .badge{background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.83rem;color:var(--muted);animation:bob 4s ease-in-out infinite}
+  .badge:nth-child(2){animation-delay:.5s}.badge:nth-child(3){animation-delay:1s}.badge:nth-child(4){animation-delay:1.5s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+  /* Mor pankh (peacock feather) */
+  .feather-box{display:flex;justify-content:center}
+  .feather{width:min(280px,70vw);filter:drop-shadow(0 0 28px rgba(0,169,157,.55));animation:featherSway 5s ease-in-out infinite;transform-origin:50% 95%}
+  @keyframes featherSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  .eye{animation:eyePulse 3s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+  @keyframes eyePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+  /* Random picker */
+  .picker{background:linear-gradient(135deg,rgba(31,79,216,.35),rgba(0,169,157,.25));border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  .picker .big{font-size:3rem;animation:bob 3s ease-in-out infinite}
+  .picker h3{font-size:1.15rem}
+  .picker p{color:var(--muted);font-size:.93rem}
+
+  /* Products */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 22px}
+  .filters button{background:var(--card);color:var(--muted);border:1px solid var(--line);padding:8px 18px;border-radius:999px;cursor:pointer;font-size:.9rem;font-family:inherit;transition:.25s}
+  .filters button:hover{color:#fff;border-color:var(--gold)}
+  .filters button.active{background:linear-gradient(135deg,var(--gold),var(--saffron));color:#2b1600;border-color:transparent;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
+  .product{background:var(--card);border-radius:var(--radius);padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .15s ease-out,box-shadow .3s,border-color .3s;transform-style:preserve-3d;animation:pop .6s both}
+  .product:hover{border-color:var(--gold);box-shadow:0 12px 34px rgba(255,200,61,.18)}
+  @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+  .pic{font-size:3.4rem;text-align:center;background:radial-gradient(circle,rgba(90,169,255,.28),rgba(5,13,43,.4));border-radius:14px;padding:18px 0;margin-bottom:12px}
+  .pic span{display:inline-block;animation:float 3.2s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+  .product h3{font-size:1.03rem}
+  .product small{color:var(--muted)}
+  .price{margin:8px 0 12px;font-size:1.2rem;font-weight:800;color:var(--gold)}
+  .price s{color:var(--muted);font-weight:400;font-size:.88rem;margin-left:6px}
+  .product .btn{margin-top:auto;text-align:center;padding:10px;font-size:.9rem}
+  .note{color:var(--muted);font-size:.83rem;margin-top:14px}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+  .reveal.show{opacity:1;transform:none}
+
+  /* Why */
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .why>div{background:var(--card);padding:24px;border-radius:var(--radius);border:1px solid var(--line);transition:.3s}
+  .why>div:hover{transform:translateY(-8px);border-color:var(--gold);background:rgba(255,200,61,.08)}
+  .why .ic{font-size:2.2rem;display:inline-block;animation:float 3s ease-in-out infinite}
+  .why h3{margin:8px 0 4px}
+  .why p{color:var(--muted);font-size:.92rem}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;text-align:center}
+  .stats div{background:var(--card);border:1px solid var(--line);padding:22px;border-radius:var(--radius)}
+  .stats b{display:block;font-size:2rem;color:var(--gold)}
+  .stats span{color:var(--muted);font-size:.9rem}
+
+  /* Reviews slider */
+  .rev-box{position:relative;min-height:170px}
+  .review{position:absolute;inset:0;background:var(--card);padding:24px;border-radius:var(--radius);border:1px solid var(--line);opacity:0;transform:translateX(40px);transition:.7s;pointer-events:none}
+  .review.on{opacity:1;transform:none;pointer-events:auto}
+  .stars{color:var(--gold);letter-spacing:3px}
+  .review p{margin:10px 0;font-size:1.02rem}
+  .review b{color:var(--muted);font-size:.9rem}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
+  .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:.3s}
+  .dots i.on{background:var(--gold);transform:scale(1.4)}
+  .rev-wrap{min-height:200px;overflow:hidden}
+
+  /* FAQ */
+  details{background:var(--card);border-radius:14px;padding:14px 18px;margin-bottom:10px;border:1px solid var(--line);transition:.3s}
+  details[open]{border-color:var(--gold);background:rgba(255,200,61,.07)}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin-top:8px;animation:pop .4s}
+
+  /* Contact */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.contact{grid-template-columns:1fr}}
+  .info{background:var(--card);padding:24px;border-radius:var(--radius);border:1px solid var(--line)}
+  .info p{margin-bottom:10px}
+  .status{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;font-size:.85rem}
+  .open{background:#06381c;color:#4ade80;animation:pulseG 2s infinite}
+  .closed{background:#3b0d0d;color:#f87171}
+  @keyframes pulseG{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}100%{box-shadow:0 0 0 12px rgba(74,222,128,0)}}
+  .nums{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  iframe{width:100%;height:100%;min-height:290px;border:0;border-radius:var(--radius)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 100px;text-align:center;color:var(--muted);font-size:.9rem;position:relative;z-index:2}
+  footer .deva{color:var(--gold);font-size:1.2rem;display:block;margin-bottom:6px}
+
+  /* Floating WhatsApp */
+  .float-wa{position:fixed;right:16px;bottom:16px;z-index:99}
+  .float-wa .fab{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-weight:800;padding:14px 20px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.5);cursor:pointer;border:0;font-family:inherit;font-size:1rem;animation:ring 2.2s infinite}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.7)}70%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+
+  /* Modal (number chooser) + welcome toast */
+  .overlay{position:fixed;inset:0;background:rgba(2,6,23,.75);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+  .overlay.show{display:flex}
+  .modal{background:linear-gradient(160deg,#0f2566,#071338);border:1px solid var(--gold);border-radius:24px;padding:28px;max-width:380px;width:100%;text-align:center;animation:pop .45s both;position:relative}
+  .modal h3{margin-bottom:4px;color:var(--gold)}
+  .modal p{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+  .modal .btn{display:block;margin-top:10px}
+  .close{position:absolute;right:14px;top:10px;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+  .welcome{text-align:center}
+  .welcome .big{font-size:3rem;animation:float 2.5s ease-in-out infinite;display:inline-block}
+  .welcome h3{font-size:1.4rem}
+  .welcome .line{font-size:1.05rem;color:#fff;margin:10px 0 4px;min-height:3em}
+
+  /* Games */
+  .games{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.games{grid-template-columns:1fr}}
+  .game{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .game h3{margin-bottom:2px}
+  .game .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:8px 0 12px;flex-wrap:wrap;gap:6px}
+  .game .meta b{color:var(--gold)}
+  .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .mcard{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:linear-gradient(135deg,var(--krishna),var(--night2));font-size:2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;color:transparent;transition:transform .35s;transform-style:preserve-3d;user-select:none}
+  .mcard.open,.mcard.done{background:radial-gradient(circle,#ffe7a1,var(--gold));color:#000;transform:rotateY(360deg)}
+  .mcard.done{opacity:.55;cursor:default}
+  .mcard:not(.open):not(.done){font-size:0}
+  .mcard:not(.open):not(.done)::after{content:"🪶";font-size:1.6rem;color:#fff}
+  .arena{position:relative;height:250px;border-radius:16px;border:1px dashed var(--gold);background:radial-gradient(circle at 50% 100%,rgba(255,200,61,.15),transparent 70%);overflow:hidden;touch-action:manipulation}
+  .bulb{position:absolute;font-size:2.6rem;cursor:pointer;user-select:none;transition:transform .12s;animation:bulbpop .25s}
+  .bulb:active{transform:scale(1.3)}
+  @keyframes bulbpop{from{transform:scale(0)}to{transform:scale(1)}}
+  .arena .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--muted)}
+  .game .btn{margin-top:12px;padding:10px 20px;font-size:.92rem}
+
+  /* Music */
+  .music-fab{position:fixed;left:16px;bottom:16px;z-index:99;background:linear-gradient(135deg,var(--krishna),var(--peacock));color:#fff;font-weight:800;padding:14px 18px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;font-size:1rem;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+  .music-fab.playing span{display:inline-block;animation:spin 3s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .music-panel{position:fixed;left:16px;bottom:78px;z-index:99;width:min(350px,calc(100vw - 32px));background:linear-gradient(160deg,#0f2566,#071338);border:1px solid var(--gold);border-radius:20px;padding:16px;display:none;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+  .music-panel.show{display:block;animation:pop .35s both}
+  .music-panel h4{color:var(--gold);margin-bottom:4px}
+  .music-panel small{color:var(--muted);display:block;margin-bottom:10px;font-size:.8rem}
+  .music-panel audio{width:100%;margin:8px 0}
+  .pl{list-style:none;max-height:150px;overflow:auto;margin-top:6px}
+  .pl li{padding:7px 10px;border-radius:10px;cursor:pointer;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+  .pl li:hover{background:rgba(255,255,255,.08)}
+  .pl li.now{background:rgba(255,200,61,.18);color:var(--gold);font-weight:600}
+  .music-row{display:flex;gap:8px;flex-wrap:wrap}
+  .music-row .btn{padding:8px 14px;font-size:.85rem}
+
+  /* Feedback */
+  .rate{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+  .rate button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 6px;width:62px;cursor:pointer;color:var(--text);font-family:inherit;transition:.2s}
+  .rate button:hover{transform:translateY(-5px) scale(1.08);border-color:var(--gold)}
+  .rate button span{display:block;font-size:1.9rem}
+  .rate button small{font-size:.65rem;color:var(--muted)}
+
+  @media(max-width:520px){
+    .logo{font-size:1rem}
+    nav a{margin-left:12px;font-size:.85rem;white-space:nowrap}
+    .rev-box{min-height:250px}
+    .rev-wrap{min-height:290px}
+    .music-fab{padding:12px 14px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.fall{display:none}}
+</style>
+</head>
+<body>
+
+<div id="sky"></div>
+
+<div class="offer"><div>🪈 Radhe Radhe! Wiring aur fitting ki salah bilkul free &nbsp;•&nbsp; 🌸 6 mahine tak support &nbsp;•&nbsp; 🛡️ Bill ke saath warranty &nbsp;•&nbsp; 🚚 Home delivery &nbsp;•&nbsp; ✨ Sahi daam, pakka saman</div></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="flute">🪈</span> Radhey <span>Electronic</span></div>
+    <nav>
+      <a href="#products">Products</a>
+      <a class="hide-m" href="#why">Kyun Hum</a>
+      <a class="hide-m" href="#reviews">Reviews</a>
+      <a class="hide-m" href="#games">Khel 🎮</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="jai deva">॥ जय श्री राधे कृष्ण ॥</div>
+      <h1>Sahi daam par <em>genuine</em> electronics, ek hi jagah</h1>
+      <div class="typer"><span id="typed"></span><span class="cursor"></span></div>
+      <div class="cta">
+        <button class="btn btn-wa" data-order="Namaste, mujhe electronics ke baare me jaankari chahiye.">💬 WhatsApp par Order Karo</button>
+        <a class="btn btn-ghost" href="#products">Products Dekho</a>
+      </div>
+      <div class="badges">
+        <span class="badge">✅ 100% Genuine</span>
+        <span class="badge">🧾 GST Bill</span>
+        <span class="badge">🚚 Home Delivery</span>
+        <span class="badge">🛠️ After-sales Support</span>
+      </div>
+    </div>
+
+    <div class="feather-box">
+      <svg class="feather" viewBox="0 0 200 320" aria-label="Mor pankh">
+        <defs>
+          <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#1f4fd8"/><stop offset=".45" stop-color="#0a2a8f"/><stop offset="1" stop-color="#001a5c"/>
+          </radialGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#00c9a7"/><stop offset="1" stop-color="#0b7a5c"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 318 C98 240 102 160 100 60" stroke="#c9a227" stroke-width="3" fill="none"/>
+        <g stroke="#0b9b6e" stroke-width="1.3" opacity=".8">
+          <path d="M100 280 q-40 -10 -62 -50"/><path d="M100 250 q-44 -14 -66 -62"/><path d="M100 220 q-46 -16 -64 -72"/><path d="M100 190 q-44 -22 -56 -84"/>
+          <path d="M100 280 q40 -10 62 -50"/><path d="M100 250 q44 -14 66 -62"/><path d="M100 220 q46 -16 64 -72"/><path d="M100 190 q44 -22 56 -84"/>
+        </g>
+        <ellipse cx="100" cy="105" rx="62" ry="92" fill="url(#g2)"/>
+        <ellipse cx="100" cy="105" rx="46" ry="72" fill="#ffc83d"/>
+        <ellipse class="eye" cx="100" cy="105" rx="36" ry="58" fill="url(#g1)"/>
+        <ellipse class="eye" cx="100" cy="105" rx="22" ry="36" fill="#00a99d"/>
+        <ellipse cx="100" cy="105" rx="11" ry="18" fill="#1b2fa8"/>
+        <ellipse cx="96" cy="98" rx="3" ry="5" fill="#fff" opacity=".85"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap reveal">
+    <div class="picker">
+      <div style="display:flex;gap:16px;align-items:center">
+        <div class="big" id="pickIcon">🎁</div>
+        <div><h3 id="pickTitle">Aaj ka Khaas</h3><p id="pickText">Kya lena hai samajh nahi aa raha? Dabao aur dekho!</p></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-gold" id="shuffle">🎲 Kuch Naya Dikhao</button>
+        <button class="btn btn-wa" id="pickOrder">Order Karo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap reveal">
+    <h2>Hamare Products</h2>
+    <p class="sub">"Order Karo" dabao, aur seedha WhatsApp khulega.</p>
+    <div class="filters" id="filters">
+      <button class="active" data-cat="all">Sab</button>
+      <button data-cat="tv">TV & Remote</button>
+      <button data-cat="cool">AC, Cooler, Fridge</button>
+      <button data-cat="home">Ghar ke Saman</button>
+      <button data-cat="elec">Wiring & Bulb</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">* Price sirf example hai. Asli rate ke liye WhatsApp par poochho.</p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap reveal">
+    <h2>Hum Hi Kyun?</h2>
+    <p class="sub">Bharosa aur sahi daam, dono ek saath.</p>
+    <div class="why">
+      <div><div class="ic">💰</div><h3>Sahi Price</h3><p>Seedha rate, koi hidden charge nahi.</p></div>
+      <div><div class="ic">🛡️</div><h3>Genuine + Warranty</h3><p>Har product par company warranty aur pakka bill.</p></div>
+      <div><div class="ic">🚚</div><h3>Fast Delivery</h3><p>Shehar me jaldi delivery, bahar ke liye courier.</p></div>
+      <div><div class="ic">🔧</div><h3>Repair & Support</h3><p>Kharab hua to hum madad karenge, bech kar bhaagte nahi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="stats">
+      <div><b data-count="10" data-suffix="+">0</b><span>Saal ka Anubhav</span></div>
+      <div><b data-count="5000" data-suffix="+">0</b><span>Khush Customers</span></div>
+      <div><b data-count="50" data-suffix="+">0</b><span>Brands</span></div>
+      <div><b data-count="4.8" data-suffix="★">0</b><span>Rating</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap reveal">
+    <h2>Customers Kya Kehte Hain</h2>
+    <p class="sub">Ye example reviews hain, apne asli customers ke reviews se badal lena.</p>
+    <div class="rev-wrap">
+      <div class="rev-box" id="revBox">
+        <div class="review on"><div class="stars">★★★★★</div><p>Washing machine ka rate bahut achha mila aur bill bhi pakka. Dobara yahin se lunga.</p><b>— Rahul K.</b></div>
+        <div class="review"><div class="stars">★★★★★</div><p>TV ki delivery same day ho gayi, installation bhi free. Bahut badhiya service.</p><b>— Sunita D.</b></div>
+        <div class="review"><div class="stars">★★★★☆</div><p>Wiring ka wire aur bulb achhi quality ke hain, aur dukaan wale ne achhe se samjhaya.</p><b>— Imran S.</b></div>
+      </div>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <div class="wrap reveal">
+    <h2>Khel Zone 🎮</h2>
+    <p class="sub">Thoda time ho to khel kar dekho, dukaan ki taraf se free!</p>
+    <div class="games">
+      <div class="game">
+        <h3>🧠 Jodi Milao</h3>
+        <div class="meta"><span>Do ek jaise card kholo</span><span>Chaal: <b id="mMoves">0</b></span></div>
+        <div class="mem" id="mem"></div>
+        <p id="mMsg" class="sub" style="margin:10px 0 0;min-height:1.5em"></p>
+        <button class="btn btn-gold" id="mRestart">🔄 Dobara Khelo</button>
+      </div>
+      <div class="game">
+        <h3>💡 Bulb Pakdo</h3>
+        <div class="meta"><span>20 second me jitne bulb pakad sako</span><span>Score: <b id="bScore">0</b> &nbsp; Samay: <b id="bTime">20</b> &nbsp; Best: <b id="bBest">0</b></span></div>
+        <div class="arena" id="arena"><div class="msg" id="bMsg">Start dabao aur bulb par tap karo!</div></div>
+        <button class="btn btn-gold" id="bStart">▶️ Start</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap reveal">
+    <h2>Aksar Pooche Jaane Wale Sawaal</h2>
+    <p class="sub">&nbsp;</p>
+    <details><summary>Kya saman par warranty milti hai?</summary><p>Haan, har product par company warranty aur GST bill milta hai.</p></details>
+    <details><summary>Payment kaise kar sakte hain?</summary><p>UPI (GPay, PhonePe, Paytm), cash aur card, teeno chalte hain.</p></details>
+    <details><summary>Home delivery hoti hai?</summary><p>Haan, shehar ke andar home delivery hoti hai. Bahar ke liye courier se bhejte hain.</p></details>
+    <details><summary>Kharab product wapas ho sakta hai?</summary><p>Agar company defect nikle to warranty ke hisaab se replace ya repair karte hain.</p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <h2>Humse Milo</h2>
+    <p class="sub">Dukaan par aao ya seedha message karo.</p>
+    <div class="contact">
+      <div class="info">
+        <p><span class="status closed" id="status">Check ho raha hai...</span></p>
+        <p>📍 <b>Address:</b> Khuthani, Uttar Pradesh, Pin 222145</p>
+        <p>👤 <b>Owner:</b> Surendra Mishra</p>
+        <p>📞 <b>Phone / WhatsApp:</b></p>
+        <div class="nums">
+          <a class="btn btn-wa" data-num="0" href="#" target="_blank" rel="noopener">💬 80813 70884</a>
+          <a class="btn btn-wa" data-num="1" href="#" target="_blank" rel="noopener">💬 72330 86563</a>
+        </div>
+        <p style="margin-top:14px">🕘 <b>Timing:</b> Subah 10:00 se Raat 9:00 baje (Roz)</p>
+        <p style="margin-top:10px"><a class="btn btn-gold" href="https://maps.app.goo.gl/WQJWT484sApMf8rE6?g_st=ac" target="_blank" rel="noopener">📍 Google Map par Dekho</a></p>
+        <p style="margin-top:12px"><button class="btn btn-ghost" data-feedback>⭐ Hamein Feedback Do</button></p>
+        <p style="margin-top:12px"><a href="https://www.instagram.com/surendra.mishra.73157203/" target="_blank" rel="noopener">📸 Instagram: Surendra Mishra (Owner)</a></p>
+      </div>
+      <div>
+        <!-- Map badalna ho to: Google Maps > Share > Embed a map, aur link yahan daalo -->
+        <iframe loading="lazy" title="Dukaan ka map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14364.921311820584!2d82.24270871380945!3d25.828954585435362!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39900ad400377337%3A0x21e9a841cbe9aeff!2sKhuthani%2C%20Uttar%20Pradesh%20222145!5e0!3m2!1sen!2sin!4v1796557499644!5m2!1sen!2sin" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span class="deva">॥ राधे राधे ॥</span>© <span id="yr"></span> Radhey Electronic. Owner: Surendra Mishra. Sabhi adhikaar surakshit.</div>
+</footer>
+
+<div class="float-wa"><button class="fab" data-order="Namaste, mujhe order karna hai.">💬 WhatsApp</button></div>
+
+<!-- Music player -->
+<button class="music-fab" id="musicFab" aria-label="Gaane"><span>🎵</span> Gaane</button>
+<div class="music-panel" id="musicPanel">
+  <h4>🎶 Apne phone ke gaane chalao</h4>
+  <small>Gaane sirf aapke phone me hi chalenge, kahin upload nahi hote.</small>
+  <div class="music-row">
+    <label class="btn btn-gold" for="songInput" style="cursor:pointer">📁 Gaana Chuno</label>
+    <button class="btn btn-ghost" id="prevBtn">⏮️</button>
+    <button class="btn btn-ghost" id="nextBtn">⏭️</button>
+  </div>
+  <input type="file" id="songInput" accept="audio/*" multiple style="display:none">
+  <audio id="player" controls></audio>
+  <ul class="pl" id="playlist"><li>Abhi koi gaana nahi chuna</li></ul>
+</div>
+
+<!-- Feedback -->
+<div class="overlay" id="feedback">
+  <div class="modal">
+    <button class="close" data-close>×</button>
+    <h3>🙏 Aapki ray zaroori hai</h3>
+    <p>Aap hamari website se kitne santusht hain?</p>
+    <div class="rate" id="rate">
+      <button data-r="1" data-t="Bilkul santusht nahi"><span>😡</span><small>Nahi</small></button>
+      <button data-r="2" data-t="Kam santusht"><span>😕</span><small>Kam</small></button>
+      <button data-r="3" data-t="Theek-thaak"><span>😐</span><small>Theek</small></button>
+      <button data-r="4" data-t="Santusht"><span>😊</span><small>Achha</small></button>
+      <button data-r="5" data-t="Bahut santusht"><span>😍</span><small>Bahut</small></button>
+    </div>
+    <div id="fbForm" style="display:none;text-align:left">
+      <p id="fbPicked" style="text-align:center;color:var(--gold);font-weight:600;margin:8px 0"></p>
+      <input id="fbName" type="text" maxlength="60" placeholder="Aapka naam (zaroori nahi)" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font-family:inherit;margin-bottom:8px">
+      <textarea id="fbMsg" rows="3" maxlength="500" placeholder="Kuch likhna chahte hain? (suggestion ya shikayat)" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font-family:inherit;resize:vertical"></textarea>
+      <button class="btn btn-gold" id="fbSend" style="width:100%;margin-top:10px">📨 Feedback Bhejo</button>
+      <a class="btn btn-ghost" id="fbGoogle" target="_blank" rel="noopener" style="display:none;width:100%;text-align:center;margin-top:8px">📝 Google Form me bhi bharo</a>
+    </div>
+    <p id="fbNote" style="margin:10px 0 0"></p>
+  </div>
+</div>
+
+<!-- Number chooser -->
+<div class="overlay" id="chooser">
+  <div class="modal">
+    <button class="close" data-close>×</button>
+    <h3>🪈 Kis number par message karein?</h3>
+    <p>Koi bhi number chuno, message pehle se likha hua aayega.</p>
+    <a class="btn btn-wa" id="n1" target="_blank" rel="noopener" href="#">💬 80813 70884</a>
+    <a class="btn btn-wa" id="n2" target="_blank" rel="noopener" href="#">💬 72330 86563</a>
+  </div>
+</div>
+
+<!-- Welcome popup (har baar alag line) -->
+<div class="overlay" id="welcome">
+  <div class="modal welcome">
+    <button class="close" data-close>×</button>
+    <div class="big">🙏</div>
+    <h3 class="deva">राधे राधे!</h3>
+    <div class="line" id="wLine"></div>
+    <a class="btn btn-gold" href="#products" data-close>🛍️ Saman Dekho</a>
+  </div>
+</div>
+
+<script>
+  // ====== YAHAN APNI DETAILS BADLO ======
+  const NUMBERS = ["918081370884", "917233086563"]; // 91 ke saath, bina + ya space
+  const OPEN_HOUR = 10, CLOSE_HOUR = 21;            // dukaan kholne/band hone ka samay
+  const FEEDBACK_EMAIL = "mishrakamal253@gmail.com"; // feedback is email par aayega
+  const GOOGLE_FORM_URL = "";                       // Google Form ka link yahan "..." ke beech daalo (khaali ho to feedback WhatsApp par jayega)
+  // ======================================
+
+  const rand = a => a[Math.floor(Math.random()*a.length)];
+  const wa = (n,t) => "https://wa.me/" + n + "?text=" + encodeURIComponent(t);
+
+  const products = [
+    {n:"43\" Smart LED TV", d:"Full HD, Android", p:"₹21,999", o:"₹29,999", c:"tv", e:"📺"},
+    {n:"32\" LED TV", d:"HD Ready", p:"₹10,999", o:"₹14,999", c:"tv", e:"📺"},
+    {n:"TV Remote (Universal)", d:"Sab TV ke liye", p:"₹299", o:"₹499", c:"tv", e:"📡"},
+    {n:"Split AC 1.5 Ton", d:"3 Star, copper coil", p:"₹34,999", o:"₹42,999", c:"cool", e:"❄️"},
+    {n:"Air Cooler", d:"Badi tanki, tez hawa", p:"₹7,499", o:"₹9,999", c:"cool", e:"🌬️"},
+    {n:"Double Door Fridge", d:"Frost free, 250L", p:"₹24,999", o:"₹29,999", c:"cool", e:"🧊"},
+    {n:"Washing Machine", d:"Fully automatic, 7kg", p:"₹13,499", o:"₹16,999", c:"home", e:"🧺"},
+    {n:"Mixer Grinder", d:"3 jar, 750W", p:"₹2,499", o:"₹3,499", c:"home", e:"🍹"},
+    {n:"Induction Cooktop", d:"2000W, touch panel", p:"₹2,199", o:"₹3,299", c:"home", e:"🍳"},
+    {n:"LED Bulb (Pack of 4)", d:"9W, cool white", p:"₹299", o:"₹499", c:"elec", e:"💡"},
+    {n:"House Wiring Wire", d:"90 meter coil, ISI", p:"₹1,499", o:"₹1,899", c:"elec", e:"🔌"},
+    {n:"Switch & Board Set", d:"Modular, wiring ke liye", p:"₹899", o:"₹1,299", c:"elec", e:"⚡"}
+  ];
+
+  // Har baar random aane wali lines (apni marzi se badal sakte ho)
+  const greetings = [
+    "Radhe Radhe! Aapka swagat hai, jo chahiye bas bolo.",
+    "Jai Shree Krishna! Aaj kuch naya lene ka din hai.",
+    "Radhe Radhe! Sahi daam, pakka bill, bharosa Radhey Electronic ka.",
+    "Shree Krishna ki kripa se aapko best saman mile!",
+    "Swagat hai! Pehle dekho, phir pasand aaye to WhatsApp karo.",
+    "Radhe Radhe! Aaj ke liye kuch khaas hai aapke liye."
+  ];
+  const typeLines = [
+    "TV se lekar AC tak, <b>sab kuch ek hi dukaan par</b>.",
+    "Pasand aaye to <b>WhatsApp par message</b> karo, hum turant jawab denge.",
+    "<b>Bill + warranty</b> ke saath pakka genuine saman.",
+    "Kya dhundh rahe ho? <b>TV, AC, fridge, cooler, washing machine, wiring</b>... sab milega.",
+    "Radhe Radhe! <b>Sahi daam</b> par apne liye best chuno."
+  ];
+
+  // ----- Taare (stars) -----
+  const sky = document.getElementById("sky");
+  for(let i=0;i<70;i++){
+    const s = document.createElement("div"); s.className="star";
+    s.style.left = Math.random()*100+"%"; s.style.top = Math.random()*100+"%";
+    s.style.animationDelay = Math.random()*3+"s";
+    s.style.width = s.style.height = (1+Math.random()*3)+"px";
+    sky.appendChild(s);
+  }
+
+  // ----- Girte hue phool / mor pankh / sparkle -----
+  const fallers = ["🪶","🌸","✨","🪷","🌼","💙"];
+  function drop(){
+    const el = document.createElement("div"); el.className="fall";
+    el.textContent = rand(fallers);
+    el.style.left = Math.random()*100+"vw";
+    el.style.fontSize = (14+Math.random()*16)+"px";
+    el.style.setProperty("--dx", (Math.random()*160-80)+"px");
+    el.style.setProperty("--rot", (Math.random()*540-270)+"deg");
+    el.style.animationDuration = (8+Math.random()*8)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 17000);
+  }
+  setInterval(drop, 1100);
+  for(let i=0;i<5;i++) setTimeout(drop, i*300);
+
+  // ----- Typing effect (random line) -----
+  const typedEl = document.getElementById("typed");
+  let lastLine = -1;
+  function typeNext(){
+    let i; do { i = Math.floor(Math.random()*typeLines.length); } while(i===lastLine);
+    lastLine = i;
+    const html = typeLines[i];
+    // HTML tags ko pehle se hi parse karke letter by letter dikhana
+    const tmp = document.createElement("div"); tmp.innerHTML = html;
+    const text = tmp.textContent;
+    let n = 0;
+    const timer = setInterval(()=>{
+      n++;
+      // bold hissa pehchaan kar render karo
+      let out = "", count = 0;
+      tmp.childNodes.forEach(node=>{
+        const t = node.textContent;
+        const take = Math.max(0, Math.min(t.length, n-count));
+        const piece = t.slice(0,take).replace(/</g,"&lt;");
+        out += node.nodeType===1 ? "<b>"+piece+"</b>" : piece;
+        count += t.length;
+      });
+      typedEl.innerHTML = out;
+      if(n>=text.length){ clearInterval(timer); setTimeout(erase, 2600); }
+    }, 38);
+    function erase(){
+      typedEl.style.transition="opacity .5s"; typedEl.style.opacity=0;
+      setTimeout(()=>{ typedEl.innerHTML=""; typedEl.style.opacity=1; typeNext(); }, 550);
+    }
+  }
+  typeNext();
+
+  // ----- Products -----
+  const grid = document.getElementById("grid");
+  function render(cat){
+    const list = products.filter(x => cat==="all" || x.c===cat);
+    grid.innerHTML = list.map((x,i) => `
+      <div class="product" style="animation-delay:${i*70}ms">
+        <div class="pic"><span style="animation-delay:${(i%5)*.3}s">${x.e}</span></div>
+        <h3>${x.n}</h3><small>${x.d}</small>
+        <div class="price">${x.p}<s>${x.o}</s></div>
+        <button class="btn btn-wa" data-order="Namaste, mujhe ${x.n} chahiye (${x.p}). Available hai?">Order Karo</button>
+      </div>`).join("");
+    // 3D tilt
+    grid.querySelectorAll(".product").forEach(c=>{
+      c.addEventListener("mousemove", e=>{
+        const r = c.getBoundingClientRect();
+        const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+        c.style.transform = `perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-6px)`;
+      });
+      c.addEventListener("mouseleave", ()=>{ c.style.transform=""; });
+    });
+  }
+  render("all");
+  document.getElementById("filters").addEventListener("click", e=>{
+    if(e.target.tagName!=="BUTTON") return;
+    document.querySelectorAll("#filters button").forEach(b=>b.classList.remove("active"));
+    e.target.classList.add("active");
+    render(e.target.dataset.cat);
+  });
+
+  // ----- Random "Aaj ka Khaas" picker -----
+  let picked = rand(products);
+  const pickTitle = document.getElementById("pickTitle"), pickText = document.getElementById("pickText"), pickIcon = document.getElementById("pickIcon");
+  function showPick(){
+    pickIcon.textContent = picked.e;
+    pickTitle.textContent = picked.n + " — " + picked.p;
+    pickText.textContent = picked.d + ". Pasand aaya? Order karo!";
+  }
+  document.getElementById("shuffle").addEventListener("click", ()=>{
+    let spins = 0;
+    const t = setInterval(()=>{
+      picked = rand(products); showPick(); spins++;
+      if(spins>9){ clearInterval(t); }
+    }, 90);
+  });
+  document.getElementById("pickOrder").addEventListener("click", ()=>{
+    openChooser("Namaste, mujhe "+picked.n+" chahiye ("+picked.p+"). Available hai?");
+  });
+
+  // ----- Number chooser (2 WhatsApp numbers) -----
+  const chooser = document.getElementById("chooser");
+  function openChooser(msg){
+    document.getElementById("n1").href = wa(NUMBERS[0], msg);
+    document.getElementById("n2").href = wa(NUMBERS[1], msg);
+    chooser.classList.add("show");
+  }
+  document.addEventListener("click", e=>{
+    const o = e.target.closest("[data-order]");
+    if(o){ openChooser(o.dataset.order); return; }
+    if(e.target.closest("[data-close]") || e.target.classList.contains("overlay")){
+      document.querySelectorAll(".overlay").forEach(x=>x.classList.remove("show"));
+    }
+  });
+  document.querySelectorAll("[data-num]").forEach(a=>{
+    a.href = wa(NUMBERS[+a.dataset.num], "Namaste, mujhe ek product ke baare me poochna hai.");
+  });
+
+  // ----- Welcome popup (random line) -----
+  setTimeout(()=>{
+    document.getElementById("wLine").textContent = rand(greetings);
+    document.getElementById("welcome").classList.add("show");
+  }, 1200);
+
+  // ----- Scroll reveal + count-up -----
+  const io = new IntersectionObserver(es=>{
+    es.forEach(en=>{
+      if(!en.isIntersecting) return;
+      en.target.classList.add("show");
+      en.target.querySelectorAll("[data-count]").forEach(countUp);
+      io.unobserve(en.target);
+    });
+  },{threshold:.15});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  function countUp(el){
+    const end = parseFloat(el.dataset.count), suf = el.dataset.suffix||"", dec = end%1?1:0;
+    const t0 = performance.now(), dur = 1600;
+    (function step(t){
+      const p = Math.min((t-t0)/dur,1), v = end*(1-Math.pow(1-p,3));
+      el.textContent = v.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g,",") + suf;
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  // ----- Review slider -----
+  const revs = [...document.querySelectorAll(".review")], dots = [...document.querySelectorAll("#dots i")];
+  let ri = 0;
+  function showRev(i){
+    revs.forEach((r,k)=>r.classList.toggle("on",k===i));
+    dots.forEach((d,k)=>d.classList.toggle("on",k===i));
+    ri = i;
+  }
+  dots.forEach((d,k)=>d.addEventListener("click",()=>showRev(k)));
+  setInterval(()=>showRev((ri+1)%revs.length), 4500);
+
+  // ----- Khula / Band -----
+  const h = new Date().getHours(), st = document.getElementById("status");
+  if(h>=OPEN_HOUR && h<CLOSE_HOUR){ st.textContent="🟢 Abhi Khula Hai"; st.className="status open"; }
+  else { st.textContent="🔴 Abhi Band Hai"; st.className="status closed"; }
+
+
+  // ================= FEEDBACK (Google Form) =================
+  const fbModal = document.getElementById("feedback");
+  function openFeedback(){ fbModal.classList.add("show"); }
+  document.querySelectorAll("[data-feedback]").forEach(b=>b.addEventListener("click",openFeedback));
+  let fbPick = null;
+  document.getElementById("rate").addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    fbPick = {r:b.dataset.r, t:b.dataset.t, e:b.querySelector("span").textContent};
+    document.getElementById("fbPicked").textContent = fbPick.e+" "+fbPick.t+" ("+fbPick.r+"/5)";
+    document.getElementById("fbForm").style.display = "block";
+    document.getElementById("fbNote").textContent = "";
+    if(GOOGLE_FORM_URL){ const g=document.getElementById("fbGoogle"); g.href=GOOGLE_FORM_URL; g.style.display="block"; }
+  });
+  document.getElementById("fbSend").addEventListener("click", async ()=>{
+    if(!fbPick) return;
+    const btn = document.getElementById("fbSend"), note = document.getElementById("fbNote");
+    const name = document.getElementById("fbName").value.trim(), msg = document.getElementById("fbMsg").value.trim();
+    btn.disabled = true; btn.textContent = "Bhej rahe hain...";
+    try{
+      const res = await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(FEEDBACK_EMAIL), {
+        method:"POST",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body: JSON.stringify({
+          _subject: "Radhey Electronic website feedback: "+fbPick.r+"/5",
+          _captcha: "false", _template: "table",
+          Santushti: fbPick.r+"/5 - "+fbPick.t,
+          Naam: name || "(naam nahi diya)",
+          Sandesh: msg || "(kuch nahi likha)"
+        })
+      });
+      if(!res.ok) throw new Error("send failed");
+      document.getElementById("fbForm").style.display = "none";
+      note.textContent = "✅ Dhanyawad! Aapka feedback hum tak pahunch gaya. Radhe Radhe! 🙏";
+      try{ sessionStorage.setItem("fbDone","1"); }catch(e){}
+    }catch(err){
+      // email na ja paye to WhatsApp par bhej do
+      window.open(wa(NUMBERS[0], "Website feedback: "+fbPick.r+"/5 ("+fbPick.t+")"+(name?"\nNaam: "+name:"")+(msg?"\n"+msg:"")), "_blank", "noopener");
+      note.textContent = "Email nahi ja paya, isliye WhatsApp khol rahe hain. Dhanyawad! 🙏";
+      btn.disabled = false; btn.textContent = "📨 Feedback Bhejo";
+    }
+  });
+  // 45 second baad ek baar apne aap puchho
+  setTimeout(()=>{
+    let done=false; try{ done = sessionStorage.getItem("fbDone")==="1"; }catch(e){}
+    const anyOpen = document.querySelector(".overlay.show");
+    if(!done && !anyOpen) openFeedback();
+  }, 45000);
+
+  // ================= MUSIC (phone se gaana) =================
+  const mFab = document.getElementById("musicFab"), mPanel = document.getElementById("musicPanel");
+  const player = document.getElementById("player"), plEl = document.getElementById("playlist");
+  let tracks = [], cur = -1;
+  mFab.addEventListener("click", ()=> mPanel.classList.toggle("show"));
+  function drawPlaylist(){
+    plEl.innerHTML = tracks.length ? tracks.map((t,i)=>`<li data-i="${i}" class="${i===cur?"now":""}">${i===cur?"▶️ ":"🎵 "}${t.name.replace(/</g,"&lt;")}</li>`).join("") : "<li>Abhi koi gaana nahi chuna</li>";
+  }
+  function playIndex(i){
+    if(!tracks.length) return;
+    cur = (i+tracks.length)%tracks.length;
+    player.src = tracks[cur].url;
+    player.play().catch(()=>{});
+    drawPlaylist();
+  }
+  document.getElementById("songInput").addEventListener("change", e=>{
+    const files = [...e.target.files].filter(f=>f.type.startsWith("audio") || /\.(mp3|m4a|wav|ogg|aac|flac|opus)$/i.test(f.name));
+    if(!files.length) return;
+    const first = tracks.length;
+    files.forEach(f=>tracks.push({name:f.name.replace(/\.[^.]+$/,""), url:URL.createObjectURL(f)}));
+    playIndex(first);
+    e.target.value = "";
+  });
+  plEl.addEventListener("click", e=>{ const li=e.target.closest("li[data-i]"); if(li) playIndex(+li.dataset.i); });
+  document.getElementById("nextBtn").addEventListener("click",()=>playIndex(cur+1));
+  document.getElementById("prevBtn").addEventListener("click",()=>playIndex(cur-1));
+  player.addEventListener("ended",()=>playIndex(cur+1));
+  player.addEventListener("play",()=>mFab.classList.add("playing"));
+  player.addEventListener("pause",()=>mFab.classList.remove("playing"));
+
+  // ================= GAME 1: Jodi Milao =================
+  const memEl = document.getElementById("mem"), mMoves = document.getElementById("mMoves"), mMsg = document.getElementById("mMsg");
+  let first=null, lock=false, moves=0, found=0;
+  function newMemory(){
+    const icons = ["💡","📺","❄️","🧊","🧺","🍹"];
+    const deck = [...icons,...icons].sort(()=>Math.random()-.5);
+    memEl.innerHTML = deck.map(i=>`<div class="mcard" data-v="${i}">${i}</div>`).join("");
+    first=null; lock=false; moves=0; found=0; mMoves.textContent=0; mMsg.textContent="";
+  }
+  memEl.addEventListener("click", e=>{
+    const c = e.target.closest(".mcard");
+    if(!c || lock || c.classList.contains("open") || c.classList.contains("done")) return;
+    c.classList.add("open");
+    if(!first){ first=c; return; }
+    moves++; mMoves.textContent=moves;
+    if(first.dataset.v===c.dataset.v){
+      first.classList.replace("open","done"); c.classList.replace("open","done"); first=null; found++;
+      if(found===6) mMsg.textContent = "🎉 Shabash! "+moves+" chaal me jeet gaye! Radhe Radhe!";
+    } else {
+      lock=true;
+      setTimeout(()=>{ first.classList.remove("open"); c.classList.remove("open"); first=null; lock=false; },700);
+    }
+  });
+  document.getElementById("mRestart").addEventListener("click",newMemory);
+  newMemory();
+
+  // ================= GAME 2: Bulb Pakdo =================
+  const arena = document.getElementById("arena"), bScore=document.getElementById("bScore"), bTime=document.getElementById("bTime"), bBest=document.getElementById("bBest"), bStart=document.getElementById("bStart");
+  let score=0, left=20, running=false, tTimer=null, mTimer=null, best=0;
+  try{ best = +localStorage.getItem("bulbBest")||0; }catch(e){}
+  bBest.textContent = best;
+  function place(){
+    arena.querySelectorAll(".bulb").forEach(b=>b.remove());
+    const b = document.createElement("div"); b.className="bulb"; b.textContent="💡";
+    b.style.left = Math.random()*(arena.clientWidth-56)+"px";
+    b.style.top = Math.random()*(arena.clientHeight-56)+"px";
+    const hit = ev=>{ ev.preventDefault(); if(!running) return; score++; bScore.textContent=score; place(); };
+    b.addEventListener("pointerdown", hit);
+    arena.appendChild(b);
+  }
+  function endBulb(){
+    running=false; clearInterval(tTimer); clearInterval(mTimer);
+    arena.querySelectorAll(".bulb").forEach(b=>b.remove());
+    let msg = "Khel khatam! Aapne "+score+" bulb pakde. ";
+    if(score>best){ best=score; bBest.textContent=best; try{localStorage.setItem("bulbBest",best);}catch(e){} msg+="🏆 Naya record!"; }
+    document.getElementById("bMsg") ? 0 : 0;
+    arena.innerHTML = '<div class="msg" id="bMsg">'+msg+'</div>';
+    bStart.textContent="🔄 Dobara Khelo";
+  }
+  bStart.addEventListener("click", ()=>{
+    if(running) return;
+    score=0; left=20; running=true; bScore.textContent=0; bTime.textContent=20;
+    arena.innerHTML=""; place();
+    mTimer=setInterval(()=>{ if(running) place(); }, 900);
+    tTimer=setInterval(()=>{ left--; bTime.textContent=left; if(left<=0) endBulb(); },1000);
+    bStart.textContent="⏳ Khel chal raha hai...";
+  });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
